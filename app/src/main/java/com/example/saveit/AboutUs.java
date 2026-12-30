@@ -20,7 +20,6 @@ import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.etebarian.meowbottomnavigation.MeowBottomNavigation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseAuth;
@@ -36,7 +35,6 @@ import java.util.ArrayList;
 public class AboutUs extends AppCompatActivity {
     private ArrayList<ChallengeItem> MyChallengesList;
     DrawerLayout drawerLayout;
-    MeowBottomNavigation bottomNavigation;
     TextView tname,temail,title1,whendone;
     private RecyclerView recyclerView;
     private RecyclerView.Adapter adapter;

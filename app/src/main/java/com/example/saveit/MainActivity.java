@@ -18,7 +18,7 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
-import com.etebarian.meowbottomnavigation.MeowBottomNavigation;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -30,7 +30,7 @@ import com.google.firebase.database.ValueEventListener;
 public class MainActivity extends AppCompatActivity{
 
     DrawerLayout drawerLayout;
-    MeowBottomNavigation bottomNavigation;
+    BottomNavigationView bottomNavigation;
     TextView tname,temail;
 
 
@@ -66,47 +66,20 @@ public class MainActivity extends AppCompatActivity{
 
 
         bottomNavigation = findViewById(R.id.bottom_navigation);
-        bottomNavigation.add(new MeowBottomNavigation.Model(1,R.drawable.ic_usage));
-        bottomNavigation.add(new MeowBottomNavigation.Model(2,R.drawable.ic_home2));
-        bottomNavigation.add(new MeowBottomNavigation.Model(3,R.drawable.ic_shop));
-
-        bottomNavigation.setOnShowListener(new MeowBottomNavigation.ShowListener() {
-            @Override
-            public void onShowItem(MeowBottomNavigation.Model item) {
-                Fragment fragment= null;
-                switch (item.getId()){
-                    case 1:
-                        fragment= new DashboardFragment();
-                        break;
-                    case 2:
-                        fragment= new TipsFragment();
-                        break;
-                    case 3:
-                        fragment= new ShopFragment();
-                        break;
-
-                }
-                loadFragment(fragment);
+        bottomNavigation.setOnNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.navigation_usage) {
+                loadFragment(new DashboardFragment());
+            } else if (id == R.id.navigation_home) {
+                loadFragment(new TipsFragment());
+            } else {
+                loadFragment(new ShopFragment());
             }
+            return true;
         });
-        bottomNavigation.show(2,true);
-        bottomNavigation.setOnClickMenuListener(new MeowBottomNavigation.ClickListener() {
-            @Override
-            public void onClickItem(MeowBottomNavigation.Model item) {
-                /* Toast.makeText(getApplicationContext()
-                        ,"You Clicked" + item.getId()
-                        ,Toast.LENGTH_SHORT).show(); */
-            }
-        });
-
-        bottomNavigation.setOnReselectListener(new MeowBottomNavigation.ReselectListener() {
-            @Override
-            public void onReselectItem(MeowBottomNavigation.Model item) {
-               /*  Toast.makeText(getApplicationContext()
-                ,"You Reselected" + item.getId()
-                ,Toast.LENGTH_SHORT).show(); */
-            }
-        });
+        // Do nothing when the tab that is already open is tapped again
+        bottomNavigation.setOnNavigationItemReselectedListener(item -> { });
+        bottomNavigation.setSelectedItemId(R.id.navigation_home);
 
         int defaultNightMode = AppCompatDelegate.getDefaultNightMode();
         if(defaultNightMode == AppCompatDelegate.MODE_NIGHT_YES){
@@ -114,7 +87,7 @@ public class MainActivity extends AppCompatActivity{
             li.setBackgroundResource(R.color.colorTextPrimary);
             LinearLayout toolbar=(LinearLayout)findViewById(R.id.toolbar);
             toolbar.setBackgroundResource(R.color.colorTextPrimary);
-            bottomNavigation.setBackgroundBottomColor(R.color.black);
+            bottomNavigation.setBackgroundResource(R.color.black);
 
         }
         else{

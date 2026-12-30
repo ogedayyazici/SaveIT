@@ -19,7 +19,6 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.preference.PreferenceManager;
 
-import com.etebarian.meowbottomnavigation.MeowBottomNavigation;
 import com.github.mikephil.charting.charts.PieChart;
 import com.github.mikephil.charting.components.Legend;
 import com.github.mikephil.charting.data.Entry;
@@ -46,7 +45,6 @@ import java.util.Date;
 
 public class Savings extends AppCompatActivity {
     DrawerLayout drawerLayout;
-    MeowBottomNavigation bottomNavigation;
     TextView tname,temail,yourgoal,month1,month2,month3,month4,month1name,month2name,month3name,month4name,average,total,goal1,goal2,goal3,goal4,date1,date2,date3,date4,status1,status2,status3,status4;
     EditText setgoal;
     Button set;
